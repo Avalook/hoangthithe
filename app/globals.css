@@ -1,26 +1,59 @@
 @import "tailwindcss";
 
+/* ── Design tokens (lấy đúng màu từ Figma) ─────────────────────────────── */
+@theme {
+  --color-ink: #050505;
+  --color-ink-soft: #0c0a08;
+  --color-surface: #15110b;
+  --color-surface-2: #1e1810;
+
+  --color-cream: #dfdcb8;
+  --color-cream-dim: #b3ad8f;
+  --color-muted: #8e8671;
+  --color-brown: #3f3722;
+
+  --color-orange: #ff5d00;
+  --color-gold: #c4a468;
+
+  --color-line: #2a2418;
+
+  --font-display: var(--font-labrada);
+  --font-sans: var(--font-lexend);
+}
+
+/* ── Base ──────────────────────────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-ink);
+  color: var(--color-cream);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-orange);
+  color: #160a02;
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+/* hạt phim mờ phủ toàn trang */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
